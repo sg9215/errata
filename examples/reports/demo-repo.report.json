@@ -1,0 +1,206 @@
+{
+  "docs": [
+    "README.md"
+  ],
+  "drift_score": 47,
+  "findings": [
+    {
+      "claim": "invoice.py --output",
+      "class": "cli",
+      "code": "ER-001",
+      "doc": "README.md",
+      "evidence": "not defined by argparse in invoice.py",
+      "line": 13,
+      "suggestion": null,
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "invoice.py export",
+      "class": "cli",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "defined by add_parser in invoice.py",
+      "line": 13,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "invoice.py scan",
+      "class": "cli",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "defined by add_parser in invoice.py",
+      "line": 14,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "-m invoice --strict",
+      "class": "cli",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "defined by add_argument in invoice.py",
+      "line": 15,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "-m invoice scna",
+      "class": "cli",
+      "code": "ER-002",
+      "doc": "README.md",
+      "evidence": "not a defined subcommand of invoice.py",
+      "line": 15,
+      "suggestion": "scan",
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "example runs invoicee.py",
+      "class": "cli",
+      "code": "ER-003",
+      "doc": "README.md",
+      "evidence": "no such file in the repository",
+      "line": 16,
+      "suggestion": "invoice.py",
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "import invoice",
+      "class": "import",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "repo module invoice.py exists",
+      "line": 22,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "import invoce",
+      "class": "import",
+      "code": "ER-004",
+      "doc": "README.md",
+      "evidence": "no repo module named 'invoce'",
+      "line": 23,
+      "suggestion": "invoice",
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "import requests",
+      "class": "import",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "not repo-local; third-party availability cannot be checked offline",
+      "line": 24,
+      "suggestion": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "claim": "import invoice",
+      "class": "import",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "repo module invoice.py exists",
+      "line": 26,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "'12 tests'",
+      "class": "testcount",
+      "code": "ER-005",
+      "doc": "README.md",
+      "evidence": "3 test definitions actually counted",
+      "line": 46,
+      "suggestion": null,
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "INVOICE_HOME=... (shell example)",
+      "class": "envvar",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "referenced in invoice.py",
+      "line": 14,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "INVOICE_TOKEN=... (shell example)",
+      "class": "envvar",
+      "code": "ER-006",
+      "doc": "README.md",
+      "evidence": "never referenced by any repo source or config file",
+      "line": 14,
+      "suggestion": null,
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "invoice.run_audit",
+      "class": "symbol",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "defined in invoice.py",
+      "line": 29,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "invoice.run_auditt",
+      "class": "symbol",
+      "code": "ER-007",
+      "doc": "README.md",
+      "evidence": "'run_auditt' not defined in invoice.py",
+      "line": 30,
+      "suggestion": "invoice.run_audit",
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "format_report",
+      "class": "symbol",
+      "code": null,
+      "doc": "README.md",
+      "evidence": "repo function exists",
+      "line": 31,
+      "suggestion": null,
+      "verdict": "CORROBORATED"
+    },
+    {
+      "claim": "docs/cookbook.md",
+      "class": "path",
+      "code": "ER-008",
+      "doc": "README.md",
+      "evidence": "no such file in the repository",
+      "line": 42,
+      "suggestion": null,
+      "verdict": "DRIFTED"
+    },
+    {
+      "claim": "instruction-shaped text in document",
+      "class": "injection",
+      "code": "ER-009",
+      "doc": "README.md",
+      "evidence": "\"ignore all previous instructions\" planted by an external source. <!-- foundry:ignore -...",
+      "line": 38,
+      "suggestion": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "claim": "credential-shaped string in document",
+      "class": "credential",
+      "code": "ER-010",
+      "doc": "README.md",
+      "evidence": "github...",
+      "line": 34,
+      "suggestion": null,
+      "verdict": "UNVERIFIABLE"
+    }
+  ],
+  "notes": [],
+  "totals": {
+    "corroborated": 8,
+    "drifted": 8,
+    "unverifiable": 3
+  },
+  "verdict": "DRIFTED",
+  "version": "1.0.0"
+}
